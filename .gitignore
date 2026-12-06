@@ -3,3 +3,6 @@
 .DS_Store
 *.zip
 __pycache__/
+
+# Excepción: el instalador publicado
+!instaladores/**/*.zip

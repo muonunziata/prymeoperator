@@ -2,6 +2,10 @@
 
 Gestor de archivos profesional para WordPress, sin elFinder: explorador del servidor, editor de código con red de seguridad, papelera, versiones y registro de auditoría. Pensado para superar a File Manager Advanced en seguridad y en experiencia de uso.
 
+## Instalar
+
+Descarga [`instaladores/prymeoperator-0.2.2.zip`](instaladores/) y súbelo en WordPress → Plugins → Añadir nuevo → Subir plugin. Requiere WordPress 6.4+ y PHP 8.1+. Historial de cambios: [`BITACORA.md`](BITACORA.md).
+
 ## Funciones (v0.2.2)
 
 **Archivos**
