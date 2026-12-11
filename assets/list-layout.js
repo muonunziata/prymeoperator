@@ -7,6 +7,10 @@
  * Once such a sidebar shows up we take it out of the float flow: it moves into
  * a full-height column on the left of #wpbody-content, sticks below the admin
  * bar while the page scrolls, and the content gets matching padding.
+ *
+ * Some plugins already push the content to make room for their sidebar (a
+ * margin on .wrap). That offset is taken off our padding so the gap between
+ * the sidebar and the list is never doubled.
  */
 ( function () {
 	'use strict';
@@ -15,6 +19,8 @@
 	if ( ! body ) {
 		return;
 	}
+
+	var GAP = 20;
 
 	// WordPress' own left floats that must never be treated as a sidebar.
 	var CORE = '.subsubsub, .tablenav, .alignleft, .search-box, #screen-meta, #screen-meta-links, .notice, .wp-header-end, .clear';
@@ -54,22 +60,40 @@
 		body.classList.add( 'po-lf-host' );
 		side.classList.add( 'po-lf-side' );
 
+		var wrap = body.querySelector( ':scope > .wrap' );
+		var meta = document.getElementById( 'screen-meta' );
 		var sync = function () {
-			body.style.setProperty( '--po-lf-w', side.offsetWidth + 'px' );
+			var w = side.offsetWidth;
+			// The column starts where the list does, so an open "Screen Options" panel stays uncovered.
+			body.style.setProperty( '--po-lf-top', ( wrap ? wrap.offsetTop : 10 ) + 'px' );
+			body.style.setProperty( '--po-lf-pad', ( w + GAP ) + 'px' );
 			body.style.setProperty( '--po-lf-h', side.offsetHeight + 'px' );
+			// If the sidebar's plugin pushes the content as well, take that off our padding
+			// (2px is WordPress' own left margin on .wrap).
+			if ( w && wrap ) {
+				var extra = wrap.getBoundingClientRect().left - side.getBoundingClientRect().right - GAP - 2;
+				if ( extra > 1 ) {
+					body.style.setProperty( '--po-lf-pad', Math.max( 0, w + GAP - extra ) + 'px' );
+				}
+			}
 		};
 		sync();
 		// The sidebar can be collapsed, expanded or grow with its folder tree.
 		if ( window.ResizeObserver ) {
-			new ResizeObserver( sync ).observe( side );
+			var watch = new ResizeObserver( sync );
+			watch.observe( side );
+			if ( meta ) {
+				watch.observe( meta );
+			}
 		}
+		window.addEventListener( 'resize', sync );
 	}
 
 	var css = document.createElement( 'style' );
 	css.id = 'prymeoperator-list-layout';
 	css.textContent =
-		'#wpbody-content.po-lf-host{position:relative;box-sizing:border-box;padding-left:calc(var(--po-lf-w) + 20px);min-height:calc(var(--po-lf-h) + 20px)}' +
-		'#wpbody-content.po-lf-host>.po-lf-col{position:absolute;left:0;top:10px;bottom:0}' +
+		'#wpbody-content.po-lf-host{position:relative;box-sizing:border-box;padding-left:var(--po-lf-pad);min-height:calc(var(--po-lf-top,10px) + var(--po-lf-h) + 10px)}' +
+		'#wpbody-content.po-lf-host>.po-lf-col{position:absolute;left:0;top:var(--po-lf-top,10px);bottom:0}' +
 		'.po-lf-col>.po-lf-side{position:sticky!important;top:calc(var(--wp-admin--admin-bar--height,32px) + 10px);float:none!important;margin:0!important;max-height:calc(100vh - var(--wp-admin--admin-bar--height,32px) - 20px);overflow-y:auto;box-sizing:border-box}' +
 		'@media (max-width:782px){#wpbody-content.po-lf-host{padding-left:0;min-height:0}#wpbody-content.po-lf-host>.po-lf-col{position:static}.po-lf-col>.po-lf-side{position:static!important;max-height:none;width:auto!important;margin:10px 10px 0 0!important}}';
 	document.head.appendChild( css );

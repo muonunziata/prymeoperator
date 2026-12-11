@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,10 @@ Secure file operator for WordPress: server file manager, media library folders a
 PrymeOperator brings the server file manager and the media library organiser into one plugin, without elFinder. Every path is confined to an allowed root folder, every action is recorded in an audit log, and destructive operations will be reversible.
 
 == Changelog ==
+
+= 0.2.3 =
+* Fix: with a folders plugin that already pushes the list to make room for its sidebar (such as Wakoo's folders), the list no longer leaves an empty space between the sidebar and the table: that offset is taken off our own.
+* Fix: the folders sidebar no longer covers the Screen Options panel when it is open.
 
 = 0.2.2 =
 * The folders sidebar on Posts, Pages and Media now follows the page as you scroll, with its own scroll when it is taller than the window.

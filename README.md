@@ -4,9 +4,9 @@ Gestor de archivos profesional para WordPress, sin elFinder: explorador del serv
 
 ## Instalar
 
-Descarga [`instaladores/prymeoperator-0.2.2.zip`](instaladores/) y súbelo en WordPress → Plugins → Añadir nuevo → Subir plugin. Requiere WordPress 6.4+ y PHP 8.1+. Historial de cambios: [`BITACORA.md`](BITACORA.md).
+Descarga [`instaladores/prymeoperator-0.2.3.zip`](instaladores/) y súbelo en WordPress → Plugins → Añadir nuevo → Subir plugin. Requiere WordPress 6.4+ y PHP 8.1+. Historial de cambios: [`BITACORA.md`](BITACORA.md).
 
-## Funciones (v0.2.2)
+## Funciones (v0.2.3)
 
 **Archivos**
 - Árbol de carpetas, vista de lista y de cuadrícula con miniaturas, migas de pan, ordenar por columnas.
@@ -36,7 +36,7 @@ Descarga [`instaladores/prymeoperator-0.2.2.zip`](instaladores/) y súbelo en Wo
 - Registro de auditoría filtrable (usuario, acción, ruta, IP).
 - Acceso para otros roles: carpeta propia y permisos a elegir; nunca código, chmod ni tipos bloqueados.
 - Ajustes: carpeta raíz, tema claro/oscuro/automático, vista por defecto, archivos ocultos, límite de subida, tipos bloqueados, versiones, días de papelera, aviso por correo al borrar, borrado de datos al desinstalar.
-- Arregla el hueco que dejan las barras de carpetas flotantes en Entradas, Páginas y Medios, y hace que la barra acompañe al scroll (filtro `prymeoperator_fix_list_layout` para desactivarlo).
+- Arregla el hueco que dejan las barras de carpetas flotantes en Entradas, Páginas y Medios, y hace que la barra acompañe al scroll. Si el plugin de la barra ya aparta el listado (como las carpetas de Wakoo), no se suma un segundo hueco (filtro `prymeoperator_fix_list_layout` para desactivarlo).
 - Interfaz en inglés y español (es_ES y variantes de Latinoamérica).
 
 ## Configuración
