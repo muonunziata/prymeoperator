@@ -8,6 +8,9 @@ Registro de lo hecho en este repositorio (lo más nuevo arriba). Qué hace el pl
 
 ## Historial
 
+### 2026-12-17 · Índice y respaldo
+- Se añade `INDICE.md` (carpetas, versión vigente, instaladores y ramas pendientes) como parte de la organización de la cuenta de GitHub. Antes se hizo un respaldo completo de este repositorio (todas las ramas, `git bundle` verificado) en Google Drive, carpeta «Respaldo GitHub». Sin cambios en el código.
+
 ### 2026-12-06 · Instalador publicado y bitácora
 - Se crea `instaladores/` con el zip de la 0.2.2 hecho desde el código de `main`, después de pasar las 56 pruebas y `php -l`. Probado: se instala y se activa en un WordPress 7.1 de prueba sin errores.
 - Se crea esta bitácora. Sin cambios en el código.
